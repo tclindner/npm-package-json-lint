@@ -3,6 +3,7 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Layout from '@theme/Layout';
+import ThemedImage from '@theme/ThemedImage';
 import clsx from 'clsx';
 import styles from './styles.module.css';
 
@@ -11,13 +12,13 @@ const installCommand = 'npm install --save-dev npm-package-json-lint';
 const highlights = [
   {
     title: 'Configurable rules',
-    imageUrl: 'img/tout1.svg',
+    image: {light: 'img/configurable-rules.svg', dark: 'img/configurable-rules-dark.svg'},
     content: 'Rules allow you to tailor your desired file format.',
     link: {to: 'docs/rules', label: 'Browse the rules'},
   },
   {
     title: 'Monorepo support',
-    imageUrl: 'img/tout2.svg',
+    image: {light: 'img/monorepo.svg', dark: 'img/monorepo-dark.svg'},
     content: 'npm-package-json-lint is capable of scanning projects with multiple package.json files.',
     link: {to: 'docs/cli', label: 'Lint a monorepo'},
   },
@@ -243,10 +244,10 @@ const Highlights = () => (
   <section className={clsx(styles.section, styles.sectionAlt)}>
     <div className="container">
       <div className={styles.highlights}>
-        {highlights.map(({imageUrl, title, content, link}) => (
+        {highlights.map(({image, title, content, link}) => (
           <div key={title} className={styles.highlight}>
             <div className={styles.highlightArt}>
-              <img src={useBaseUrl(imageUrl)} alt="" loading="lazy" />
+              <ThemedImage sources={{light: useBaseUrl(image.light), dark: useBaseUrl(image.dark)}} alt="" loading="lazy" />
             </div>
             <div>
               <h3>{title}</h3>
@@ -294,9 +295,6 @@ const CallToAction = () => (
           Read the docs <span aria-hidden="true">→</span>
         </Link>
       </div>
-      <p className={styles.credits}>
-        Graphic design by <a href="https://isakknivsland.com">Isak Knivsland</a>. Thanks for the great illustrations!
-      </p>
     </div>
   </section>
 );
