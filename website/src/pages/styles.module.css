@@ -519,13 +519,6 @@
   transform: translateY(-1px);
 }
 
-.credits {
-  margin: 2.5rem 0 0;
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--site-muted);
-}
-
 /* ---------- Responsive ---------- */
 
 @media (max-width: 996px) {
