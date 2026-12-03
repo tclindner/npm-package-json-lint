@@ -71,4 +71,47 @@ describe('valid-values-publishConfig Unit Tests', () => {
       expect(response).toBeNull();
     });
   });
+
+  describe('when package.json is private and has object node with invalid value', () => {
+    test('null should be returned', () => {
+      const packageJsonData = {
+        private: true,
+        publishConfig: {
+          access: 'public',
+        },
+      };
+      const validValues = [{access: 'private'}, {access: 'protected'}];
+      const response = lint(packageJsonData, Severity.Error, validValues);
+
+      expect(response).toBeNull();
+    });
+  });
+
+  describe('when package.json is private and has node with invalid data type', () => {
+    test('null should be returned', () => {
+      const packageJsonData = {
+        private: true,
+        publishConfig: true,
+      };
+      const validValues = [{access: 'private'}, {access: 'protected'}];
+      const response = lint(packageJsonData, Severity.Error, validValues);
+
+      expect(response).toBeNull();
+    });
+  });
+
+  describe('when package.json has private: false and object node with invalid value', () => {
+    test('LintIssue object should be returned', () => {
+      const packageJsonData = {
+        private: false,
+        publishConfig: {
+          access: 'public',
+        },
+      };
+      const validValues = [{access: 'private'}, {access: 'protected'}];
+      const response = lint(packageJsonData, Severity.Error, validValues);
+
+      expect(response.lintId).toStrictEqual('valid-values-publishConfig');
+    });
+  });
 });

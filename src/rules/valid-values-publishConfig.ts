@@ -19,7 +19,8 @@ export const lint = (
   severity: Severity,
   validValues: object[],
 ): LintResult => {
-  if (packageJsonData.hasOwnProperty(nodeName)) {
+  // npm never publishes private packages, so publishConfig has no effect on them
+  if (packageJsonData.private !== true && packageJsonData.hasOwnProperty(nodeName)) {
     if (isObject(packageJsonData, nodeName)) {
       const validValuesAsJsonString = validValues.map((validValue) => JSON.stringify(validValue));
       const valueAsJsonString = JSON.stringify(packageJsonData[nodeName]);

@@ -30,4 +30,26 @@ describe('require-publishConfig Unit Tests', () => {
       expect(response.lintMessage).toStrictEqual('publishConfig is required');
     });
   });
+
+  describe('when package.json is private and does not have node', () => {
+    test('null should be returned', () => {
+      const packageJsonData = {
+        private: true,
+      };
+      const response = lint(packageJsonData, Severity.Error);
+
+      expect(response).toBeNull();
+    });
+  });
+
+  describe('when package.json has private set to something other than true and does not have node', () => {
+    test.each([false, 'true'])('LintIssue object should be returned for private: %p', (privateValue) => {
+      const packageJsonData = {
+        private: privateValue,
+      };
+      const response = lint(packageJsonData, Severity.Error);
+
+      expect(response.lintId).toStrictEqual('require-publishConfig');
+    });
+  });
 });

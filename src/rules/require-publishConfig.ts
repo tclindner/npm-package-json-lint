@@ -11,4 +11,7 @@ export const ruleType = RuleType.Standard;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const lint = (packageJsonData: PackageJson | any, severity: Severity): LintIssue | null =>
-  packageJsonData.hasOwnProperty(nodeName) ? null : new LintIssue(lintId, severity, nodeName, message);
+  // npm never publishes private packages, so publishConfig has no effect on them
+  packageJsonData.private === true || packageJsonData.hasOwnProperty(nodeName)
+    ? null
+    : new LintIssue(lintId, severity, nodeName, message);
