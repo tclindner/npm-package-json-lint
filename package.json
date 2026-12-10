@@ -70,7 +70,7 @@
     "ts-jest": "29.4.15",
     "tsdown": "0.23.8",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.75.0"
   },
   "engines": {
     "node": ">=22.0.0",
