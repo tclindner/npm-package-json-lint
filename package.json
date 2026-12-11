@@ -68,7 +68,7 @@
     "jest": "30.5.2",
     "prettier": "3.10.2",
     "ts-jest": "29.4.15",
-    "tsdown": "0.23.8",
+    "tsdown": "0.23.9",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0"
   },
