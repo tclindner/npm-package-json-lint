@@ -331,32 +331,33 @@ export const auditDependenciesForInvalidRange = (
   };
 };
 
-export interface AbsoluteVersionCheckerResult {
-  onlyAbsoluteVersionDetected: boolean;
-  dependenciesChecked: number;
+export interface AuditDependenciesForAbsoluteVersionResponse {
   dependenciesWithAbsoluteVersion: string[];
   dependenciesWithoutAbsoluteVersion: string[];
 }
 
 /**
-Determines whether or not all dependency versions are absolute
+Sorts the dependencies in a node into absolute (pinned) versions and version ranges.
+
+A dependency is absolute when its spec is a single exact semver version, optionally
+prefixed with `=` or `v` (for example `1.2.3`, `=1.2.3`, `1.2.3-beta.1`).
+A dependency is a range when its spec is a valid semver range that is not exact
+(for example `^1.0.0`, `~1.0.0`, `>=1.0.0`, `1.x`, `*`, `1.0.0 - 2.0.0`).
+Anything else (dist-tags, git, file, link, workspace, npm alias and URL specs)
+is neither, and is not included in either list.
 @param packageJsonData Valid JSON
 @param nodeName Name of a node in the package.json file
 @param config Rule configuration
-@return False if the package has an non-absolute version. True if it is not or the node is missing.
+@return Lists of dependencies with absolute versions and with version ranges
 */
-const auditAbsoluteVersions = (
+export const auditDependenciesForAbsoluteVersion = (
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   packageJsonData: PackageJson | any,
   nodeName: string,
   config: OptionalObjectRuleConfig,
-): AbsoluteVersionCheckerResult => {
-  const notFound = -1;
-  const firstCharOfStr = 0;
-  let isOnlyAbsoluteVersionDetected = true;
-  let dependenciesChecked = 0;
-  const dependenciesWithAbsoluteVersion = [];
-  const dependenciesWithoutAbsoluteVersion = [];
+): AuditDependenciesForAbsoluteVersionResponse => {
+  const dependenciesWithAbsoluteVersion: string[] = [];
+  const dependenciesWithoutAbsoluteVersion: string[] = [];
 
   // eslint-disable-next-line no-restricted-syntax
   for (const dependencyName in packageJsonData[nodeName]) {
@@ -365,95 +366,21 @@ const auditAbsoluteVersions = (
       continue;
     }
 
-    const dependencyVersion: string = packageJsonData[nodeName][dependencyName];
+    const dependencyVersion = packageJsonData[nodeName][dependencyName];
 
-    if (
-      dependencyVersion.startsWith('^', firstCharOfStr) ||
-      dependencyVersion.startsWith('~', firstCharOfStr) ||
-      dependencyVersion.startsWith('>', firstCharOfStr) ||
-      dependencyVersion.startsWith('<', firstCharOfStr) ||
-      dependencyVersion.indexOf('*') !== notFound
-    ) {
-      isOnlyAbsoluteVersionDetected = false;
-      dependenciesWithoutAbsoluteVersion.push(dependencyName);
-    } else {
-      dependenciesWithAbsoluteVersion.push(dependencyName);
+    if (typeof dependencyVersion !== 'string') {
+      // eslint-disable-next-line no-continue
+      continue;
     }
 
-    dependenciesChecked += 1;
+    if (semver.clean(dependencyVersion) !== null) {
+      dependenciesWithAbsoluteVersion.push(dependencyName);
+    } else if (semver.validRange(dependencyVersion) !== null) {
+      dependenciesWithoutAbsoluteVersion.push(dependencyName);
+    }
   }
 
   return {
-    onlyAbsoluteVersionDetected: isOnlyAbsoluteVersionDetected,
-    dependenciesChecked,
-    dependenciesWithAbsoluteVersion,
-    dependenciesWithoutAbsoluteVersion,
-  };
-};
-
-export interface AuditDependenciesForAbsoluteVersionResponse {
-  onlyAbsoluteVersionsDetected: boolean;
-  dependenciesWithAbsoluteVersion: string[];
-  dependenciesWithoutAbsoluteVersion: string[];
-}
-
-/**
-Determines whether or not all dependency versions are absolut
-@param packageJsonData Valid JSON
-@param nodeName Name of a node in the package.json file
-@param config Rule configuration
-@return False if the package has an non-absolute version. True if it is not or the node is missing.
-*/
-export const auditDependenciesForAbsoluteVersion = (
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  packageJsonData: PackageJson | any,
-  nodeName: string,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  config: any,
-): AuditDependenciesForAbsoluteVersionResponse => {
-  const {
-    onlyAbsoluteVersionDetected,
-    dependenciesChecked,
-    dependenciesWithAbsoluteVersion,
-    dependenciesWithoutAbsoluteVersion,
-  } = auditAbsoluteVersions(packageJsonData, nodeName, config);
-
-  return {
-    onlyAbsoluteVersionsDetected: dependenciesChecked > 0 ? onlyAbsoluteVersionDetected : false,
-    dependenciesWithAbsoluteVersion,
-    dependenciesWithoutAbsoluteVersion,
-  };
-};
-
-export interface AuditDependenciesForNonAbsoluteVersionResponse {
-  onlyNonAbsoluteVersionsDetected: boolean;
-  dependenciesWithAbsoluteVersion: string[];
-  dependenciesWithoutAbsoluteVersion: string[];
-}
-
-/**
-Determines whether or not all dependency versions are absolut
-@param packageJsonData Valid JSON
-@param nodeName Name of a node in the package.json file
-@param config Rule configuration
-@return False if the package has an non-absolute version. True if it is not or the node is missing.
-*/
-export const auditDependenciesForNonAbsoluteVersion = (
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  packageJsonData: PackageJson | any,
-  nodeName: string,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  config: any,
-): AuditDependenciesForNonAbsoluteVersionResponse => {
-  const {
-    onlyAbsoluteVersionDetected,
-    dependenciesChecked,
-    dependenciesWithAbsoluteVersion,
-    dependenciesWithoutAbsoluteVersion,
-  } = auditAbsoluteVersions(packageJsonData, nodeName, config);
-
-  return {
-    onlyNonAbsoluteVersionsDetected: dependenciesChecked > 0 && !onlyAbsoluteVersionDetected,
     dependenciesWithAbsoluteVersion,
     dependenciesWithoutAbsoluteVersion,
   };

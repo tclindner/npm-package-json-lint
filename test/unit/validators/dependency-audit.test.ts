@@ -945,144 +945,127 @@ describe('dependency-audit Unit Tests', () => {
   });
 
   describe('auditDependenciesForAbsoluteVersion method', () => {
-    describe('when the node exists in the package.json file, not all versions are absolute', () => {
-      test('with caret versioning false should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '^1.0.0',
-            'gulp-npm-package-json-lint': '^2.0.0-rc1',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForAbsoluteVersion(packageJson, 'dependencies', {});
+    test.each([
+      ['caret', '^1.0.0'],
+      ['tilde', '~1.0.0'],
+      ['greater than', '>1.0.0'],
+      ['greater than or equal', '>=1.0.0'],
+      ['less than', '<1.0.0'],
+      ['less than or equal', '<=1.0.0'],
+      ['star', '*'],
+      ['x-range', '1.x'],
+      ['partial version', '1.2'],
+      ['hyphen range', '1.0.0 - 2.0.0'],
+      ['or range', '1.0.0 || 2.0.0'],
+    ])('a %s range is reported as not absolute', (_name, version) => {
+      const packageJson = {
+        dependencies: {
+          'npm-package-json-lint': version,
+        },
+      };
+      const response = dependencyAudit.auditDependenciesForAbsoluteVersion(packageJson, 'dependencies', {});
 
-        expect(response).toStrictEqual({
-          onlyAbsoluteVersionsDetected: false,
-          dependenciesWithAbsoluteVersion: [],
-          dependenciesWithoutAbsoluteVersion: ['npm-package-json-lint', 'gulp-npm-package-json-lint'],
-        });
-      });
-      test('with tilde versioning false should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '~1.0.0',
-            'gulp-npm-package-json-lint': '~2.0.0-rc1',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForAbsoluteVersion(packageJson, 'dependencies', {});
-
-        expect(response).toStrictEqual({
-          onlyAbsoluteVersionsDetected: false,
-          dependenciesWithAbsoluteVersion: [],
-          dependenciesWithoutAbsoluteVersion: ['npm-package-json-lint', 'gulp-npm-package-json-lint'],
-        });
-      });
-      test('with star versioning false should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '1.0.*',
-            'gulp-npm-package-json-lint': '2.*',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForAbsoluteVersion(packageJson, 'dependencies', {});
-
-        expect(response).toStrictEqual({
-          onlyAbsoluteVersionsDetected: false,
-          dependenciesWithAbsoluteVersion: [],
-          dependenciesWithoutAbsoluteVersion: ['npm-package-json-lint', 'gulp-npm-package-json-lint'],
-        });
-      });
-      test('with greater versioning false should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '>1.0.0',
-            'gulp-npm-package-json-lint': '>=2.0.0',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForAbsoluteVersion(packageJson, 'dependencies', {});
-
-        expect(response).toStrictEqual({
-          onlyAbsoluteVersionsDetected: false,
-          dependenciesWithAbsoluteVersion: [],
-          dependenciesWithoutAbsoluteVersion: ['npm-package-json-lint', 'gulp-npm-package-json-lint'],
-        });
-      });
-      test('with less versioning false should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '<1.0.0',
-            'gulp-npm-package-json-lint': '<=2.0.0',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForAbsoluteVersion(packageJson, 'dependencies', {});
-
-        expect(response).toStrictEqual({
-          onlyAbsoluteVersionsDetected: false,
-          dependenciesWithAbsoluteVersion: [],
-          dependenciesWithoutAbsoluteVersion: ['npm-package-json-lint', 'gulp-npm-package-json-lint'],
-        });
+      expect(response).toStrictEqual({
+        dependenciesWithAbsoluteVersion: [],
+        dependenciesWithoutAbsoluteVersion: ['npm-package-json-lint'],
       });
     });
 
-    describe('when the node exists in the package.json file, all versions are absolute', () => {
-      test('true should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '1.0.0',
-            'grunt-npm-package-json-lint': '2.1.0',
-            'gulp-npm-package-json-lint': '=2.4.0',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForAbsoluteVersion(packageJson, 'dependencies', {});
+    test.each([
+      ['plain', '1.0.0'],
+      ['= prefixed', '=1.0.0'],
+      ['v prefixed', 'v1.0.0'],
+      ['prerelease', '2.0.0-rc1'],
+    ])('a %s exact version is reported as absolute', (_name, version) => {
+      const packageJson = {
+        dependencies: {
+          'npm-package-json-lint': version,
+        },
+      };
+      const response = dependencyAudit.auditDependenciesForAbsoluteVersion(packageJson, 'dependencies', {});
 
-        expect(response).toStrictEqual({
-          onlyAbsoluteVersionsDetected: true,
-          dependenciesWithAbsoluteVersion: [
-            'npm-package-json-lint',
-            'grunt-npm-package-json-lint',
-            'gulp-npm-package-json-lint',
-          ],
-          dependenciesWithoutAbsoluteVersion: [],
-        });
+      expect(response).toStrictEqual({
+        dependenciesWithAbsoluteVersion: ['npm-package-json-lint'],
+        dependenciesWithoutAbsoluteVersion: [],
       });
     });
 
-    describe('when the node exists in the package.json file, one absolute version but has expection', () => {
-      test('false should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '1.0.0',
-            'grunt-npm-package-json-lint': '~2.0.0-beta1',
-            'gulp-npm-package-json-lint': '^2.0.0-rc1',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForAbsoluteVersion(packageJson, 'dependencies', {
-          exceptions: ['npm-package-json-lint'],
-        });
+    test.each([
+      ['dist-tag', 'latest'],
+      ['npm alias', 'npm:@babel/core@^7.0.0'],
+      ['file', 'file:../local-pkg'],
+      ['link', 'link:../local-pkg'],
+      ['workspace', 'workspace:*'],
+      ['github shortcut', 'github:user/repo'],
+      ['git url', 'git+https://github.com/user/repo.git'],
+      ['tarball url', 'https://example.com/pkg.tgz'],
+    ])('a %s spec is reported as neither absolute nor a range', (_name, version) => {
+      const packageJson = {
+        dependencies: {
+          'npm-package-json-lint': version,
+        },
+      };
+      const response = dependencyAudit.auditDependenciesForAbsoluteVersion(packageJson, 'dependencies', {});
 
-        expect(response).toStrictEqual({
-          onlyAbsoluteVersionsDetected: false,
-          dependenciesWithAbsoluteVersion: [],
-          dependenciesWithoutAbsoluteVersion: ['grunt-npm-package-json-lint', 'gulp-npm-package-json-lint'],
-        });
+      expect(response).toStrictEqual({
+        dependenciesWithAbsoluteVersion: [],
+        dependenciesWithoutAbsoluteVersion: [],
       });
     });
 
-    describe('when the node exists in the package.json file, one absolute version and does not have expection', () => {
-      test('true should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '1.0.0',
-            'grunt-npm-package-json-lint': '~2.0.0-beta1',
-            'gulp-npm-package-json-lint': '^2.0.0-rc1',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForAbsoluteVersion(packageJson, 'dependencies', {});
+    test('a mix of absolute versions and ranges is split into both lists', () => {
+      const packageJson = {
+        dependencies: {
+          'npm-package-json-lint': '1.0.0',
+          'grunt-npm-package-json-lint': '^1.0.0',
+          'gulp-npm-package-json-lint': '~2.0.0',
+        },
+      };
+      const response = dependencyAudit.auditDependenciesForAbsoluteVersion(packageJson, 'dependencies', {});
 
-        expect(response).toStrictEqual({
-          onlyAbsoluteVersionsDetected: false,
-          dependenciesWithAbsoluteVersion: ['npm-package-json-lint'],
-          dependenciesWithoutAbsoluteVersion: ['grunt-npm-package-json-lint', 'gulp-npm-package-json-lint'],
-        });
+      expect(response).toStrictEqual({
+        dependenciesWithAbsoluteVersion: ['npm-package-json-lint'],
+        dependenciesWithoutAbsoluteVersion: ['grunt-npm-package-json-lint', 'gulp-npm-package-json-lint'],
+      });
+    });
+
+    test('dependencies listed as exceptions are skipped', () => {
+      const packageJson = {
+        dependencies: {
+          'npm-package-json-lint': '1.0.0',
+          'grunt-npm-package-json-lint': '^1.0.0',
+        },
+      };
+      const response = dependencyAudit.auditDependenciesForAbsoluteVersion(packageJson, 'dependencies', {
+        exceptions: ['npm-package-json-lint', 'grunt-npm-package-json-lint'],
+      });
+
+      expect(response).toStrictEqual({
+        dependenciesWithAbsoluteVersion: [],
+        dependenciesWithoutAbsoluteVersion: [],
+      });
+    });
+
+    test('non-string versions are skipped', () => {
+      const packageJson = {
+        dependencies: {
+          'npm-package-json-lint': 1,
+        },
+      };
+      const response = dependencyAudit.auditDependenciesForAbsoluteVersion(packageJson, 'dependencies', {});
+
+      expect(response).toStrictEqual({
+        dependenciesWithAbsoluteVersion: [],
+        dependenciesWithoutAbsoluteVersion: [],
+      });
+    });
+
+    test('a missing node returns empty lists', () => {
+      const response = dependencyAudit.auditDependenciesForAbsoluteVersion({}, 'dependencies', {});
+
+      expect(response).toStrictEqual({
+        dependenciesWithAbsoluteVersion: [],
+        dependenciesWithoutAbsoluteVersion: [],
       });
     });
   });
@@ -1308,149 +1291,6 @@ describe('dependency-audit Unit Tests', () => {
           hasGitRepositoryVersions: false,
           dependenciesWithGitRepositoryVersion: [],
           dependenciesWithoutGitRepositoryVersion: ['grunt-npm-package-json-lint', 'gulp-npm-package-json-lint'],
-        });
-      });
-    });
-  });
-
-  describe('auditDependenciesForNonAbsoluteVersion method', () => {
-    describe('when the node exists in the package.json file, not all versions are absolute', () => {
-      test('with caret versioning true should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '^1.0.0',
-            'gulp-npm-package-json-lint': '^2.0.0-rc1',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForNonAbsoluteVersion(packageJson, 'dependencies', {});
-
-        expect(response).toStrictEqual({
-          onlyNonAbsoluteVersionsDetected: true,
-          dependenciesWithAbsoluteVersion: [],
-          dependenciesWithoutAbsoluteVersion: ['npm-package-json-lint', 'gulp-npm-package-json-lint'],
-        });
-      });
-      test('with tilde versioning true should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '~1.0.0',
-            'gulp-npm-package-json-lint': '~2.0.0-rc1',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForNonAbsoluteVersion(packageJson, 'dependencies', {});
-
-        expect(response).toStrictEqual({
-          onlyNonAbsoluteVersionsDetected: true,
-          dependenciesWithAbsoluteVersion: [],
-          dependenciesWithoutAbsoluteVersion: ['npm-package-json-lint', 'gulp-npm-package-json-lint'],
-        });
-      });
-      test('with star versioning true should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '1.0.*',
-            'gulp-npm-package-json-lint': '2.*',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForNonAbsoluteVersion(packageJson, 'dependencies', {});
-
-        expect(response).toStrictEqual({
-          onlyNonAbsoluteVersionsDetected: true,
-          dependenciesWithAbsoluteVersion: [],
-          dependenciesWithoutAbsoluteVersion: ['npm-package-json-lint', 'gulp-npm-package-json-lint'],
-        });
-      });
-      test('with greater versioning true should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '>1.0.0',
-            'gulp-npm-package-json-lint': '>=2.0.0',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForNonAbsoluteVersion(packageJson, 'dependencies', {});
-
-        expect(response).toStrictEqual({
-          onlyNonAbsoluteVersionsDetected: true,
-          dependenciesWithAbsoluteVersion: [],
-          dependenciesWithoutAbsoluteVersion: ['npm-package-json-lint', 'gulp-npm-package-json-lint'],
-        });
-      });
-      test('with less versioning true should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '<1.0.0',
-            'gulp-npm-package-json-lint': '<=2.0.0',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForNonAbsoluteVersion(packageJson, 'dependencies', {});
-
-        expect(response).toStrictEqual({
-          onlyNonAbsoluteVersionsDetected: true,
-          dependenciesWithAbsoluteVersion: [],
-          dependenciesWithoutAbsoluteVersion: ['npm-package-json-lint', 'gulp-npm-package-json-lint'],
-        });
-      });
-    });
-
-    describe('when the node exists in the package.json file, all versions are absolute', () => {
-      test('false should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '1.0.0',
-            'grunt-npm-package-json-lint': '2.1.0',
-            'gulp-npm-package-json-lint': '=2.4.0',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForNonAbsoluteVersion(packageJson, 'dependencies', {});
-
-        expect(response).toStrictEqual({
-          onlyNonAbsoluteVersionsDetected: false,
-          dependenciesWithAbsoluteVersion: [
-            'npm-package-json-lint',
-            'grunt-npm-package-json-lint',
-            'gulp-npm-package-json-lint',
-          ],
-          dependenciesWithoutAbsoluteVersion: [],
-        });
-      });
-    });
-
-    describe('when the node exists in the package.json file, one absolute version but has expection', () => {
-      test('true should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '1.0.0',
-            'grunt-npm-package-json-lint': '~2.0.0-beta1',
-            'gulp-npm-package-json-lint': '^2.0.0-rc1',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForNonAbsoluteVersion(packageJson, 'dependencies', {
-          exceptions: ['npm-package-json-lint'],
-        });
-
-        expect(response).toStrictEqual({
-          onlyNonAbsoluteVersionsDetected: true,
-          dependenciesWithAbsoluteVersion: [],
-          dependenciesWithoutAbsoluteVersion: ['grunt-npm-package-json-lint', 'gulp-npm-package-json-lint'],
-        });
-      });
-    });
-
-    describe('when the node exists in the package.json file, one absolute version and does not have expection', () => {
-      test('true should be returned', () => {
-        const packageJson = {
-          dependencies: {
-            'npm-package-json-lint': '1.0.0',
-            'grunt-npm-package-json-lint': '~2.0.0-beta1',
-            'gulp-npm-package-json-lint': '^2.0.0-rc1',
-          },
-        };
-        const response = dependencyAudit.auditDependenciesForNonAbsoluteVersion(packageJson, 'dependencies', {});
-
-        expect(response).toStrictEqual({
-          onlyNonAbsoluteVersionsDetected: true,
-          dependenciesWithAbsoluteVersion: ['npm-package-json-lint'],
-          dependenciesWithoutAbsoluteVersion: ['grunt-npm-package-json-lint', 'gulp-npm-package-json-lint'],
         });
       });
     });
