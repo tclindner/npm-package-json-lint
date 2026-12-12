@@ -143,6 +143,9 @@
       "rules/format/description-format": {
         "title": "description-format"
       },
+      "rules/format/engines-format": {
+        "title": "engines-format"
+      },
       "rules/format/name-format": {
         "title": "name-format"
       },

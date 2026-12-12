@@ -5,6 +5,8 @@ title: valid-values-engines
 
 Enabling this rule will result in an error being generated if the value in `engines` is not equal to one of the values in the array of valid values or if the version range is invalid.
 
+To only check that each version range is a valid semver range, without requiring specific values, use [engines-format](../format/engines-format.md).
+
 ## Example .npmpackagejsonlintrc configuration
 
 ```json
