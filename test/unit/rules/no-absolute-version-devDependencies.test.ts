@@ -83,6 +83,41 @@ describe('no-absolute-version-devDependencies Unit Tests', () => {
     });
   });
 
+  describe('when package.json has a mix of absolute versions and ranges', () => {
+    test('LintIssue object should be returned listing only the offending devDependencies', () => {
+      const packageJsonData = {
+        devDependencies: {
+          pinned: '1.2.3',
+          ranged: '^1.0.0',
+        },
+      };
+      const response = lint(packageJsonData, Severity.Error, {});
+
+      expect(response.lintId).toStrictEqual('no-absolute-version-devDependencies');
+      expect(response.node).toStrictEqual('devDependencies');
+      expect(response.lintMessage).toStrictEqual(
+        'You are using an invalid version range. Please do not use absolute versions. Invalid devDependencies include: pinned',
+      );
+    });
+  });
+
+  describe('when package.json only has non-semver specs', () => {
+    test('null should be returned', () => {
+      const packageJsonData = {
+        devDependencies: {
+          alias: 'npm:@babel/core@^7.0.0',
+          local: 'file:../local-pkg',
+          ws: 'workspace:*',
+          git: 'github:user/repo',
+          tag: 'latest',
+        },
+      };
+      const response = lint(packageJsonData, Severity.Error, {});
+
+      expect(response).toBeNull();
+    });
+  });
+
   describe('when package.json does not have node', () => {
     test('true should be returned', () => {
       const packageJsonData = {};
