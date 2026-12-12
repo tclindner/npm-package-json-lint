@@ -125,6 +125,9 @@
       "rules/dependencies/prefer-tilde-version-devDependencies": {
         "title": "prefer-tilde-version-devDependencies"
       },
+      "rules/disallowed-nodes/prefer-no-bundledDependencies": {
+        "title": "prefer-no-bundledDependencies"
+      },
       "rules/disallowed-nodes/prefer-no-dependencies": {
         "title": "prefer-no-dependencies"
       },
