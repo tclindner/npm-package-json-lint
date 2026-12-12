@@ -152,6 +152,7 @@ Rules allow npm-package-json-lint to be fully customizable. npm-package-json-lin
 > Generates an error if node's value fails to meet the format requirements
 
 * [description-format](rules/format/description-format.md)
+* [engines-format](rules/format/engines-format.md)
 * [name-format](rules/format/name-format.md)
 * [version-format](rules/format/version-format.md)
 
