@@ -170,6 +170,7 @@ Rules allow npm-package-json-lint to be fully customizable. npm-package-json-lin
 
 > Generates an error if the node is present
 
+* [no-restricted-properties](rules/disallowed-nodes/no-restricted-properties.md)
 * [prefer-no-bin](rules/disallowed-nodes/prefer-no-bin.md)
 * [prefer-no-contributors](rules/disallowed-nodes/prefer-no-contributors.md)
 * [prefer-no-dependencies](rules/disallowed-nodes/prefer-no-dependencies.md)
