@@ -15,6 +15,7 @@ Generates ignorer based on ignore file content.
 @param ignorePath Ignore path.
 @returns An instance of an Ignorer
 */
+// eslint-disable-next-line unicorn/prefer-default-parameters -- ignorePath must fall back to the default for an empty string too, not just undefined
 export const getIgnorer = (cwd: string, ignorePath: string): Ignore => {
   const ignoreFilePath = ignorePath || DEFAULT_IGNORE_FILENAME;
 
