@@ -30,7 +30,7 @@
     "clear": "docusaurus clear"
   },
   "devDependencies": {
-    "@babel/core": "8.1.7",
+    "@babel/core": "8.1.8",
     "@docusaurus/module-type-aliases": "3.10.2",
     "@docusaurus/types": "3.10.2"
   },
