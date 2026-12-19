@@ -62,7 +62,6 @@ const {input, flags} = meow(
       ignorePath: {
         type: 'string',
         alias: 'i',
-        default: '',
       },
       maxWarnings: {
         type: 'number',

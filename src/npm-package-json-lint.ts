@@ -95,7 +95,7 @@ export class NpmPackageJsonLint {
 
   quiet: boolean;
 
-  ignorePath: string;
+  ignorePath: string | undefined;
 
   fix: boolean;
 
@@ -120,7 +120,7 @@ export class NpmPackageJsonLint {
       configBaseDirectory,
       patterns,
       quiet = false,
-      ignorePath = '',
+      ignorePath,
       fix = false,
     } = options;
 

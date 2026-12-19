@@ -15,9 +15,7 @@ Generates ignorer based on ignore file content.
 @param ignorePath Ignore path.
 @returns An instance of an Ignorer
 */
-export const getIgnorer = (cwd: string, ignorePath: string): Ignore => {
-  const ignoreFilePath = ignorePath || DEFAULT_IGNORE_FILENAME;
-
+export const getIgnorer = (cwd: string, ignoreFilePath: string = DEFAULT_IGNORE_FILENAME): Ignore => {
   debug(`ignoreFilePath: ${ignoreFilePath}`);
   const absoluteIgnoreFilePath = path.isAbsolute(ignoreFilePath) ? ignoreFilePath : path.resolve(cwd, ignoreFilePath);
 
