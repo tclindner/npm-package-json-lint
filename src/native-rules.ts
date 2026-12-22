@@ -11,11 +11,7 @@ export interface Rule {
 }
 
 export class Rules {
-  rules: Record<string, string>;
-
-  constructor() {
-    this.rules = {};
-  }
+  rules: Record<string, string> = {};
 
   /**
   Loads rules
