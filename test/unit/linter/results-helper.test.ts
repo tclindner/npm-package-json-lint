@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import {LintIssue} from '../../../src/lint-issue';
 import {aggregateCountsPerFile, aggregateOverallCounts} from '../../../src/linter/results-helper';
 import type {PackageJsonFileLintingResult} from '../../../src/types/package-json-linting-result';

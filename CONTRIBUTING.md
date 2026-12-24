@@ -4,7 +4,7 @@
 
 ### Node
 
-* [Node.js](https://nodejs.org/) - v20.0.0+
+* [Node.js](https://nodejs.org/) - v22.13.0+
 * [npm](https://www.npmjs.com/) - v10.0.0+
 
 ## Install project dependencies
@@ -35,7 +35,9 @@ This will:
 
 This will:
 
-* run all of the jest tests
+* build the package
+* type-check the source and tests
+* run all of the Vitest tests with coverage
 
 ## Code guidelines
 

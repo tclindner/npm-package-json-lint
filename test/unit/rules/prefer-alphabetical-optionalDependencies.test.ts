@@ -1,8 +1,9 @@
+import {describe, expect, test, vi} from 'vitest';
 import {lint, ruleType} from '../../../src/rules/prefer-alphabetical-optionalDependencies';
 import * as alphabeticalSort from '../../../src/validators/alphabetical-sort';
 import {Severity} from '../../../src/types/severity';
 
-jest.mock('../../../src/validators/alphabetical-sort');
+vi.mock('../../../src/validators/alphabetical-sort');
 
 const nodeName = 'optionalDependencies';
 
@@ -15,7 +16,7 @@ describe('prefer-alphabetical-optionalDependencies Unit Tests', () => {
 
   describe('when package.json has node with an invalid order', () => {
     test('LintIssue object should be returned', () => {
-      jest.spyOn(alphabeticalSort, 'checkAlphabeticalOrder').mockReturnValue({
+      vi.spyOn(alphabeticalSort, 'checkAlphabeticalOrder').mockReturnValue({
         status: false,
         data: {
           invalidNode: 'semver',
@@ -46,7 +47,7 @@ describe('prefer-alphabetical-optionalDependencies Unit Tests', () => {
 
   describe('when package.json has node with a valid order', () => {
     test('true should be returned', () => {
-      jest.spyOn(alphabeticalSort, 'checkAlphabeticalOrder').mockReturnValue({
+      vi.spyOn(alphabeticalSort, 'checkAlphabeticalOrder').mockReturnValue({
         status: true,
         data: {
           invalidNode: null,

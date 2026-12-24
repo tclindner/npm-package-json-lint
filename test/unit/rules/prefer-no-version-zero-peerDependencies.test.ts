@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import {lint, ruleType} from '../../../src/rules/prefer-no-version-zero-peerDependencies';
 import {Severity} from '../../../src/types/severity';
 

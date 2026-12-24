@@ -1,11 +1,12 @@
+import {describe, expect, test, vi} from 'vitest';
 import path from 'node:path';
 import {transform} from '../../../src/config/cosmicConfigTransformer';
 import * as applyExtendsIfSpecified from '../../../src/config/applyExtendsIfSpecified';
 import * as applyOverrides from '../../../src/config/applyOverrides';
 
-jest.mock('path');
-jest.mock('../../../src/config/applyExtendsIfSpecified');
-jest.mock('../../../src/config/applyOverrides');
+vi.mock('path');
+vi.mock('../../../src/config/applyExtendsIfSpecified');
+vi.mock('../../../src/config/applyOverrides');
 
 describe('cosmicConfigTransformer Unit Tests', () => {
   describe('transform method', () => {
@@ -23,12 +24,12 @@ describe('cosmicConfigTransformer Unit Tests', () => {
 
     describe('valid cosmiconfigResult - configBaseDirectory', () => {
       test('null should be returned', () => {
-        jest.spyOn(path, 'dirname').mockReturnValue('./myConfig');
-        jest.spyOn(applyExtendsIfSpecified, 'applyExtendsIfSpecified').mockReturnValue({
+        vi.spyOn(path, 'dirname').mockReturnValue('./myConfig');
+        vi.spyOn(applyExtendsIfSpecified, 'applyExtendsIfSpecified').mockReturnValue({
           rules: 'rules',
           overrides: 'overrides',
         });
-        jest.spyOn(applyOverrides, 'applyOverrides').mockReturnValue('appliedOverrides');
+        vi.spyOn(applyOverrides, 'applyOverrides').mockReturnValue('appliedOverrides');
 
         const cwd = 'cwd';
         const configBaseDirectory = 'configBaseDirectory';
@@ -57,12 +58,12 @@ describe('cosmicConfigTransformer Unit Tests', () => {
 
     describe('valid cosmiconfigResult - no configBaseDirectory', () => {
       test('null should be returned', () => {
-        jest.spyOn(path, 'dirname').mockReturnValue('./myConfig');
-        jest.spyOn(applyExtendsIfSpecified, 'applyExtendsIfSpecified').mockReturnValue({
+        vi.spyOn(path, 'dirname').mockReturnValue('./myConfig');
+        vi.spyOn(applyExtendsIfSpecified, 'applyExtendsIfSpecified').mockReturnValue({
           rules: 'rules',
           overrides: 'overrides',
         });
-        jest.spyOn(applyOverrides, 'applyOverrides').mockReturnValue('appliedOverrides');
+        vi.spyOn(applyOverrides, 'applyOverrides').mockReturnValue('appliedOverrides');
 
         const cwd = 'cwd';
         const configBaseDirectory = null;

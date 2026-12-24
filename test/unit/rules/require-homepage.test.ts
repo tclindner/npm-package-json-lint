@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import {lint, ruleType} from '../../../src/rules/require-homepage';
 import {Severity} from '../../../src/types/severity';
 

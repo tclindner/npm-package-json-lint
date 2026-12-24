@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import {lint, ruleType} from '../../../src/rules/prefer-provenance';
 import {Severity} from '../../../src/types/severity';
 
