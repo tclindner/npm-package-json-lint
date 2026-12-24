@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import ignore from 'ignore';
 import {getIgnorer} from '../../../src/utils/getIgnorer';
 
@@ -58,6 +59,26 @@ describe('getIgnorer Unit Tests', () => {
     const actual = getIgnorer(cwd, ignorePath);
 
     expect(addMock).toHaveBeenCalledTimes(1);
+    expect(addMock).toHaveBeenCalledWith('ignore content');
+
+    expect(actual).toStrictEqual('done');
+  });
+
+  test('ignore file passed as empty string reads the default ignore file in cwd', () => {
+    const ignorePath = '';
+    const cwd = process.cwd();
+
+    const addMock = jest.fn().mockReturnValue('done');
+    // @ts-expect-error-error test
+    ignore.mockImplementation(() => ({
+      add: addMock,
+    }));
+    // @ts-expect-error-error test
+    fs.readFileSync.mockReturnValue('ignore content');
+
+    const actual = getIgnorer(cwd, ignorePath);
+
+    expect(fs.readFileSync).toHaveBeenCalledWith(path.resolve(cwd, '.npmpackagejsonlintignore'), 'utf8');
     expect(addMock).toHaveBeenCalledWith('ignore content');
 
     expect(actual).toStrictEqual('done');
