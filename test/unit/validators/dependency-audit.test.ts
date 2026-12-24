@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import * as dependencyAudit from '../../../src/validators/dependency-audit';
 
 describe('dependency-audit Unit Tests', () => {

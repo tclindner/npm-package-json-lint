@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const {spawnSync} = require('node:child_process');
 // eslint-disable-next-line @typescript-eslint/no-require-imports

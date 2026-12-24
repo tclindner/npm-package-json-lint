@@ -1,7 +1,8 @@
+import {describe, expect, test, vi} from 'vitest';
 import fs from 'node:fs';
 import {parseJsonFile, sourceSymbol} from '../../src/file-parser';
 
-jest.mock('fs');
+vi.mock('fs');
 
 describe('Parser Unit Tests', () => {
   describe('parseJsonFile method', () => {

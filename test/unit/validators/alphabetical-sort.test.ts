@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import * as alphabeticalSort from '../../../src/validators/alphabetical-sort';
 
 describe('alphabetical-sort Unit Tests', () => {

@@ -1,3 +1,5 @@
+import {describe, expect, test, vi} from 'vitest';
+import '../../helpers/register-rules';
 import * as configValidator from '../../../src/config/ConfigValidator';
 import {Rules} from '../../../src/native-rules';
 
@@ -568,7 +570,7 @@ describe('configValidator Unit Tests', () => {
           root: true,
         };
         const source = 'cli';
-        jest.spyOn(configValidator, 'validateRules').mockReturnValue(true);
+        vi.spyOn(configValidator, 'validateRules').mockReturnValue(true);
 
         expect(() => {
           configValidator.validate(config, source, rules);
@@ -581,7 +583,7 @@ describe('configValidator Unit Tests', () => {
           rules: {},
         };
         const source = 'cli';
-        jest.spyOn(configValidator, 'validateRules').mockReturnValue(true);
+        vi.spyOn(configValidator, 'validateRules').mockReturnValue(true);
 
         expect(() => {
           configValidator.validate(config, source, rules);
@@ -594,7 +596,7 @@ describe('configValidator Unit Tests', () => {
           root: true,
         };
         const source = 'cli';
-        jest.spyOn(configValidator, 'validateRules').mockReturnValue(true);
+        vi.spyOn(configValidator, 'validateRules').mockReturnValue(true);
 
         expect(() => {
           configValidator.validate(config, source, rules);
@@ -607,7 +609,7 @@ describe('configValidator Unit Tests', () => {
           root: true,
         };
         const source = 'cli';
-        jest.spyOn(configValidator, 'validateRules').mockReturnValue(true);
+        vi.spyOn(configValidator, 'validateRules').mockReturnValue(true);
 
         expect(() => {
           configValidator.validate(config, source, rules);
@@ -621,7 +623,7 @@ describe('configValidator Unit Tests', () => {
           root: true,
         };
         const source = 'cli';
-        jest.spyOn(configValidator, 'validateRules').mockReturnValue(true);
+        vi.spyOn(configValidator, 'validateRules').mockReturnValue(true);
 
         expect(() => {
           configValidator.validate(config, source, rules);
@@ -637,7 +639,7 @@ describe('configValidator Unit Tests', () => {
           root: true,
         };
         const source = 'cli';
-        jest.spyOn(configValidator, 'validateRules').mockReturnValue(true);
+        vi.spyOn(configValidator, 'validateRules').mockReturnValue(true);
 
         expect(() => {
           configValidator.validate(config, source, rules);
@@ -653,7 +655,7 @@ describe('configValidator Unit Tests', () => {
           root: true,
         };
         const source = 'cli';
-        jest.spyOn(configValidator, 'validateRules').mockReturnValue(true);
+        vi.spyOn(configValidator, 'validateRules').mockReturnValue(true);
 
         expect(() => {
           configValidator.validate(config, source, rules);
@@ -669,7 +671,7 @@ describe('configValidator Unit Tests', () => {
           root: true,
         };
         const source = 'cli';
-        jest.spyOn(configValidator, 'validateRules').mockReturnValue(true);
+        vi.spyOn(configValidator, 'validateRules').mockReturnValue(true);
 
         expect(() => {
           configValidator.validate(config, source, rules);
@@ -685,7 +687,7 @@ describe('configValidator Unit Tests', () => {
           root: true,
         };
         const source = 'cli';
-        jest.spyOn(configValidator, 'validateRules').mockReturnValue(true);
+        vi.spyOn(configValidator, 'validateRules').mockReturnValue(true);
 
         expect(() => {
           configValidator.validate(config, source, rules);
@@ -699,7 +701,7 @@ describe('configValidator Unit Tests', () => {
           root: 'true',
         };
         const source = 'cli';
-        jest.spyOn(configValidator, 'validateRules').mockReturnValue(true);
+        vi.spyOn(configValidator, 'validateRules').mockReturnValue(true);
 
         expect(() => {
           configValidator.validate(config, source, rules);
@@ -709,7 +711,7 @@ describe('configValidator Unit Tests', () => {
       test('config is a string, an error should be thrown', () => {
         const config = 'my config';
         const source = 'cli';
-        jest.spyOn(configValidator, 'validateRules').mockReturnValue(true);
+        vi.spyOn(configValidator, 'validateRules').mockReturnValue(true);
 
         expect(() => {
           configValidator.validate(config, source, rules);
@@ -726,7 +728,7 @@ describe('configValidator Unit Tests', () => {
           extraProp: true,
         };
         const source = 'cli';
-        jest.spyOn(configValidator, 'validateRules').mockReturnValue(true);
+        vi.spyOn(configValidator, 'validateRules').mockReturnValue(true);
 
         expect(() => {
           configValidator.validate(config, source, rules);

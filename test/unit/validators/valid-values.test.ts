@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import * as validValuesObj from '../../../src/validators/valid-values';
 
 describe('value-values Unit Tests', () => {

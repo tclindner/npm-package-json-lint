@@ -1,3 +1,5 @@
+import {describe, expect, test, vi} from 'vitest';
+import '../helpers/register-rules';
 import * as cosmiconfig from 'cosmiconfig';
 import {Config} from '../../src/configuration';
 import * as applyOverrides from '../../src/config/applyOverrides';
@@ -7,9 +9,9 @@ import {Rules} from '../../src/native-rules';
 const rules = new Rules();
 rules.load();
 
-jest.mock('cosmiconfig');
-jest.mock('../../src/config/applyOverrides');
-jest.mock('../../src/config/applyExtendsIfSpecified');
+vi.mock('cosmiconfig');
+vi.mock('../../src/config/applyOverrides');
+vi.mock('../../src/config/applyExtendsIfSpecified');
 
 describe('Config Unit Tests', () => {
   describe('getConfigForFile method tests', () => {
@@ -19,15 +21,15 @@ describe('Config Unit Tests', () => {
         const configFile = './npmpackagejsonlintrc.json';
         const configBaseDirectory = '';
 
-        const loadMock = jest.fn().mockReturnValue({
+        const loadMock = vi.fn().mockReturnValue({
           'require-version': 'error',
           'require-name': 'error',
           'require-scripts': 'error',
         });
-        const searchMock = jest.fn();
+        const searchMock = vi.fn();
 
         // @ts-expect-error-error test
-        jest.spyOn(cosmiconfig, 'cosmiconfigSync').mockImplementation(() => ({
+        vi.spyOn(cosmiconfig, 'cosmiconfigSync').mockImplementation(() => ({
           load: loadMock,
           search: searchMock,
         }));
@@ -56,15 +58,15 @@ describe('Config Unit Tests', () => {
         const cwd = process.cwd();
         const configBaseDirectory = '';
 
-        const loadMock = jest.fn();
-        const searchMock = jest.fn().mockReturnValue({
+        const loadMock = vi.fn();
+        const searchMock = vi.fn().mockReturnValue({
           'require-version': 'error',
           'require-name': 'error',
           'require-scripts': 'error',
         });
 
         // @ts-expect-error-error test
-        jest.spyOn(cosmiconfig, 'cosmiconfigSync').mockImplementation(() => ({
+        vi.spyOn(cosmiconfig, 'cosmiconfigSync').mockImplementation(() => ({
           load: loadMock,
           search: searchMock,
         }));
@@ -93,11 +95,11 @@ describe('Config Unit Tests', () => {
         const cwd = process.cwd();
         const configBaseDirectory = '';
 
-        const loadMock = jest.fn();
-        const searchMock = jest.fn();
+        const loadMock = vi.fn();
+        const searchMock = vi.fn();
 
         // @ts-expect-error-error test
-        jest.spyOn(cosmiconfig, 'cosmiconfigSync').mockImplementation(() => ({
+        vi.spyOn(cosmiconfig, 'cosmiconfigSync').mockImplementation(() => ({
           load: loadMock,
           search: searchMock,
         }));
@@ -117,11 +119,11 @@ describe('Config Unit Tests', () => {
         const cwd = process.cwd();
         const configBaseDirectory = '';
 
-        const loadMock = jest.fn();
-        const searchMock = jest.fn().mockReturnValue({});
+        const loadMock = vi.fn();
+        const searchMock = vi.fn().mockReturnValue({});
 
         // @ts-expect-error-error test
-        jest.spyOn(cosmiconfig, 'cosmiconfigSync').mockImplementation(() => ({
+        vi.spyOn(cosmiconfig, 'cosmiconfigSync').mockImplementation(() => ({
           load: loadMock,
           search: searchMock,
         }));
@@ -156,15 +158,15 @@ describe('Config Unit Tests', () => {
         };
         const configBaseDirectory = '';
 
-        const loadMock = jest.fn();
-        const searchMock = jest.fn();
+        const loadMock = vi.fn();
+        const searchMock = vi.fn();
 
         // @ts-expect-error-error test
-        jest.spyOn(cosmiconfig, 'cosmiconfigSync').mockImplementation(() => ({
+        vi.spyOn(cosmiconfig, 'cosmiconfigSync').mockImplementation(() => ({
           load: loadMock,
           search: searchMock,
         }));
-        jest.spyOn(applyExtendsIfSpecified, 'applyExtendsIfSpecified').mockReturnValue({
+        vi.spyOn(applyExtendsIfSpecified, 'applyExtendsIfSpecified').mockReturnValue({
           rules: {
             'require-version': 'error',
             'require-name': 'error',
@@ -179,7 +181,7 @@ describe('Config Unit Tests', () => {
             },
           ],
         });
-        jest.spyOn(applyOverrides, 'applyOverrides').mockReturnValue({
+        vi.spyOn(applyOverrides, 'applyOverrides').mockReturnValue({
           'require-version': 'error',
           'require-name': 'warning',
           'require-scripts': 'error',

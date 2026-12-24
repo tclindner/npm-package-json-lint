@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import {applyOverrides} from '../../../src/config/applyOverrides';
 
 describe('applyOverrides Unit Tests', () => {
