@@ -38,16 +38,16 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "chalk": "6.0.1",
+    "chalk": "4.1.2",
     "cosmiconfig": "10.0.1",
     "debug": "4.4.3",
-    "globby": "17.0.0",
+    "globby": "11.1.0",
     "ignore": "7.0.18",
     "jsonc-parser": "3.3.1",
-    "meow": "14.1.0",
+    "meow": "9.0.0",
     "minimatch": "11.0.22",
     "semver": "7.8.6",
-    "strip-json-comments": "5.1.0",
+    "strip-json-comments": "3.1.1",
     "type-fest": "6.0.3",
     "validate-npm-package-name": "8.0.0"
   },
@@ -73,7 +73,7 @@
     "vitest": "5.1.2"
   },
   "engines": {
-    "node": ">=22.13.0",
+    "node": ">=22.0.0",
     "npm": ">=10.0.0"
   },
   "license": "MIT"

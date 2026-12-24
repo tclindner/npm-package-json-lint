@@ -1,5 +1,5 @@
 import path from 'node:path';
-import {globbySync} from 'globby';
+import globby from 'globby';
 import {slash} from './slash';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -46,7 +46,7 @@ globby's gitignore filter only accepts paths inside its cwd, so these can't shar
 const globOutsideCwd = (pattern: string, cwd: string): string[] => {
   const {base, rest} = splitGlobBase(slash(path.resolve(cwd, pattern)));
 
-  return globbySync([rest, '!**/node_modules/**'], {
+  return globby.sync([rest, '!**/node_modules/**'], {
     cwd: base,
     gitignore: true,
     absolute: true,
@@ -88,7 +88,7 @@ export const getFileList = (patterns, cwd) => {
   const hasInsidePatterns = insidePatterns.some((pattern) => !pattern.startsWith('!'));
   const globFiles = [
     ...(hasInsidePatterns
-      ? globbySync([...insidePatterns, '!**/node_modules/**'], {cwd, gitignore: true, absolute: true})
+      ? globby.sync([...insidePatterns, '!**/node_modules/**'], {cwd, gitignore: true, absolute: true})
       : []),
     ...outsidePatterns.flatMap((pattern) => globOutsideCwd(pattern, cwd)),
   ];

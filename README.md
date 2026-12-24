@@ -67,7 +67,7 @@ First thing first, let's make sure you have the necessary pre-requisites.
 
 #### Node
 
-* [Node.js](https://nodejs.org/) - v22.13.0+
+* [Node.js](https://nodejs.org/) - v22.0.0+
 * [npm](http://npmjs.com) - v10.0.0+
 
 ### Use the cli

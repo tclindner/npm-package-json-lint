@@ -43,31 +43,30 @@ const {input, flags} = meow(
         $ npmPkgJsonLint . -mw 10
 `,
   {
-    importMeta: {url: import.meta.url} as ImportMeta,
     flags: {
       quiet: {
         type: 'boolean',
-        shortFlag: 'q',
+        alias: 'q',
         default: false,
       },
       noConfigFiles: {
         type: 'boolean',
-        aliases: ['ncf'],
+        alias: 'ncf',
         default: false,
       },
       configFile: {
         type: 'string',
-        shortFlag: 'c',
+        alias: 'c',
         default: '',
       },
       ignorePath: {
         type: 'string',
-        shortFlag: 'i',
+        alias: 'i',
         default: '',
       },
       maxWarnings: {
         type: 'number',
-        aliases: ['mw'],
+        alias: 'mw',
         default: 10000000,
       },
     },
