@@ -22,6 +22,7 @@ jobs:
           node-version: '22'
       - run: npm ci --no-progress
       - run: npm run build
+      - run: npm run typecheck
       - run: npm run lint
 
   test:

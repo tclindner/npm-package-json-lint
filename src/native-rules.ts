@@ -35,7 +35,7 @@ export class Rules {
 
       return this.rules;
     } catch (error) {
-      throw new Error(`Error while loading rules from rules directory - ${error.message}`, error);
+      throw new Error(`Error while loading rules from rules directory - ${error.message}`, {cause: error});
     }
   }
 

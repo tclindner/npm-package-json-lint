@@ -1,17 +1,18 @@
+import {describe, expect, test, vi} from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import ignore from 'ignore';
 import {getIgnorer} from '../../../src/utils/getIgnorer';
 
-jest.mock('fs');
-jest.mock('ignore');
+vi.mock('fs');
+vi.mock('ignore');
 
 describe('getIgnorer Unit Tests', () => {
   test('ignore file passed (relative) and found', () => {
     const ignorePath = '../../fixtures/ignorePath/.gitignore-example';
     const cwd = process.cwd();
 
-    const addMock = jest.fn().mockReturnValue('done');
+    const addMock = vi.fn().mockReturnValue('done');
     // @ts-expect-error-error test
     ignore.mockImplementation(() => ({
       add: addMock,
@@ -31,7 +32,7 @@ describe('getIgnorer Unit Tests', () => {
     const ignorePath = '../../fixtures/ignorePath/.gitignore-example';
     const cwd = process.cwd();
 
-    const addMock = jest.fn().mockReturnValue('done');
+    const addMock = vi.fn().mockReturnValue('done');
     // @ts-expect-error-error test
     ignore.mockImplementation(() => ({
       add: addMock,
@@ -48,7 +49,7 @@ describe('getIgnorer Unit Tests', () => {
     const ignorePath = '/home/fixtures/ignorePath/.gitignore-example';
     const cwd = process.cwd();
 
-    const addMock = jest.fn().mockReturnValue('done');
+    const addMock = vi.fn().mockReturnValue('done');
     // @ts-expect-error-error test
     ignore.mockImplementation(() => ({
       add: addMock,
@@ -68,7 +69,7 @@ describe('getIgnorer Unit Tests', () => {
     const ignorePath = '';
     const cwd = process.cwd();
 
-    const addMock = jest.fn().mockReturnValue('done');
+    const addMock = vi.fn().mockReturnValue('done');
     // @ts-expect-error-error test
     ignore.mockImplementation(() => ({
       add: addMock,

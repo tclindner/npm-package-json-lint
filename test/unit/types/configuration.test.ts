@@ -1,8 +1,10 @@
+import {describe, expect, test} from 'vitest';
+import '../../helpers/register-rules';
 import path from 'node:path';
 import type {Configuration, ConfigurationOverride, RuleConfig} from '../../../src/api';
 import {NpmPackageJsonLint} from '../../../src/npm-package-json-lint';
 
-// ts-jest type-checks this file, so the `@ts-expect-error` lines fail the run if the type stops catching them.
+// `npm run typecheck` covers this file, so the `@ts-expect-error` lines fail that check if the type stops catching them.
 describe('Configuration type', () => {
   const override: ConfigurationOverride = {
     patterns: ['packages/*'],

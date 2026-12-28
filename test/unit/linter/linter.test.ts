@@ -1,3 +1,5 @@
+import {describe, expect, test, vi} from 'vitest';
+import '../../helpers/register-rules';
 import path from 'node:path';
 import {Ignore} from 'ignore';
 import {Config} from 'cosmiconfig/dist/types';
@@ -12,14 +14,14 @@ describe('linter Unit Tests', () => {
       const patterns = ['./test/fixtures/valid/package.json', './test/fixtures/errors/package.json'];
       const mockIgnorer: Ignore = {
         ignores: (): boolean => false,
-        add: jest.fn(),
-        createFilter: jest.fn(),
-        filter: jest.fn(),
-        test: jest.fn(),
-        checkIgnore: jest.fn(),
+        add: vi.fn(),
+        createFilter: vi.fn(),
+        filter: vi.fn(),
+        test: vi.fn(),
+        checkIgnore: vi.fn(),
       };
       const mockConfigHelper: Config = {
-        getConfigForFile: jest
+        getConfigForFile: vi
           .fn()
           .mockReturnValueOnce({'name-format': 'error'})
           .mockReturnValueOnce({'require-scripts': 'error'}),
@@ -65,14 +67,14 @@ describe('linter Unit Tests', () => {
       const patterns = ['./test/fixtures/valid/package.json', './test/fixtures/errors/package.json'];
       const mockIgnorer: Ignore = {
         ignores: (): boolean => true,
-        add: jest.fn(),
-        createFilter: jest.fn(),
-        filter: jest.fn(),
-        test: jest.fn(),
-        checkIgnore: jest.fn(),
+        add: vi.fn(),
+        createFilter: vi.fn(),
+        filter: vi.fn(),
+        test: vi.fn(),
+        checkIgnore: vi.fn(),
       };
       const mockConfigHelper: Config = {
-        getConfigForFile: jest.fn(),
+        getConfigForFile: vi.fn(),
       };
       const rules = new Rules();
 
@@ -113,14 +115,14 @@ describe('linter Unit Tests', () => {
       const cwd = path.join(process.cwd(), 'test/fixtures/monorepo/packages/packageOne');
       const mockIgnorer: Ignore = {
         ignores: (): boolean => true,
-        add: jest.fn(),
-        createFilter: jest.fn(),
-        filter: jest.fn(),
-        test: jest.fn(),
-        checkIgnore: jest.fn(),
+        add: vi.fn(),
+        createFilter: vi.fn(),
+        filter: vi.fn(),
+        test: vi.fn(),
+        checkIgnore: vi.fn(),
       };
       const mockConfigHelper: Config = {
-        getConfigForFile: jest.fn(),
+        getConfigForFile: vi.fn(),
       };
 
       const results = executeOnPackageJsonFiles({
@@ -142,14 +144,14 @@ describe('linter Unit Tests', () => {
       };
       const mockIgnorer: Ignore = {
         ignores: (): boolean => false,
-        add: jest.fn(),
-        createFilter: jest.fn(),
-        filter: jest.fn(),
-        test: jest.fn(),
-        checkIgnore: jest.fn(),
+        add: vi.fn(),
+        createFilter: vi.fn(),
+        filter: vi.fn(),
+        test: vi.fn(),
+        checkIgnore: vi.fn(),
       };
       const mockConfigHelper: Config = {
-        getConfigForFile: jest.fn(),
+        getConfigForFile: vi.fn(),
       };
       const rules = new Rules();
 
@@ -186,14 +188,14 @@ describe('linter Unit Tests', () => {
       };
       const mockIgnorer: Ignore = {
         ignores: (): boolean => true,
-        add: jest.fn(),
-        createFilter: jest.fn(),
-        filter: jest.fn(),
-        test: jest.fn(),
-        checkIgnore: jest.fn(),
+        add: vi.fn(),
+        createFilter: vi.fn(),
+        filter: vi.fn(),
+        test: vi.fn(),
+        checkIgnore: vi.fn(),
       };
       const mockConfigHelper: Config = {
-        getConfigForFile: jest.fn(),
+        getConfigForFile: vi.fn(),
       };
       const rules = new Rules();
 
@@ -230,14 +232,14 @@ describe('linter Unit Tests', () => {
       };
       const mockIgnorer: Ignore = {
         ignores: (): boolean => true,
-        add: jest.fn(),
-        createFilter: jest.fn(),
-        filter: jest.fn(),
-        test: jest.fn(),
-        checkIgnore: jest.fn(),
+        add: vi.fn(),
+        createFilter: vi.fn(),
+        filter: vi.fn(),
+        test: vi.fn(),
+        checkIgnore: vi.fn(),
       };
       const mockConfigHelper: Config = {
-        getConfigForFile: jest.fn(),
+        getConfigForFile: vi.fn(),
       };
       const rules = new Rules();
 
@@ -274,14 +276,14 @@ describe('linter Unit Tests', () => {
       };
       const mockIgnorer: Ignore = {
         ignores: (): boolean => false,
-        add: jest.fn(),
-        createFilter: jest.fn(),
-        filter: jest.fn(),
-        test: jest.fn(),
-        checkIgnore: jest.fn(),
+        add: vi.fn(),
+        createFilter: vi.fn(),
+        filter: vi.fn(),
+        test: vi.fn(),
+        checkIgnore: vi.fn(),
       };
       const mockConfigHelper: Config = {
-        getConfigForFile: jest.fn(),
+        getConfigForFile: vi.fn(),
       };
       const rules = new Rules();
 
@@ -318,14 +320,14 @@ describe('linter Unit Tests', () => {
       };
       const mockIgnorer: Ignore = {
         ignores: (): boolean => false,
-        add: jest.fn(),
-        createFilter: jest.fn(),
-        filter: jest.fn(),
-        test: jest.fn(),
-        checkIgnore: jest.fn(),
+        add: vi.fn(),
+        createFilter: vi.fn(),
+        filter: vi.fn(),
+        test: vi.fn(),
+        checkIgnore: vi.fn(),
       };
       const mockConfigHelper: Config = {
-        getConfigForFile: jest.fn().mockReturnValue({'valid-values-author': ['error', ['Peter Parker']]}),
+        getConfigForFile: vi.fn().mockReturnValue({'valid-values-author': ['error', ['Peter Parker']]}),
       };
       const rules = new Rules();
       rules.load();
@@ -370,14 +372,14 @@ describe('linter Unit Tests', () => {
       };
       const mockIgnorer: Ignore = {
         ignores: (): boolean => false,
-        add: jest.fn(),
-        createFilter: jest.fn(),
-        filter: jest.fn(),
-        test: jest.fn(),
-        checkIgnore: jest.fn(),
+        add: vi.fn(),
+        createFilter: vi.fn(),
+        filter: vi.fn(),
+        test: vi.fn(),
+        checkIgnore: vi.fn(),
       };
       const mockConfigHelper: Config = {
-        getConfigForFile: jest.fn().mockReturnValue({'valid-values-author': 'off'}),
+        getConfigForFile: vi.fn().mockReturnValue({'valid-values-author': 'off'}),
       };
       const rules = new Rules();
       rules.load();
@@ -416,14 +418,14 @@ describe('linter Unit Tests', () => {
       };
       const mockIgnorer: Ignore = {
         ignores: (): boolean => false,
-        add: jest.fn(),
-        createFilter: jest.fn(),
-        filter: jest.fn(),
-        test: jest.fn(),
-        checkIgnore: jest.fn(),
+        add: vi.fn(),
+        createFilter: vi.fn(),
+        filter: vi.fn(),
+        test: vi.fn(),
+        checkIgnore: vi.fn(),
       };
       const mockConfigHelper: Config = {
-        getConfigForFile: jest.fn().mockReturnValue({
+        getConfigForFile: vi.fn().mockReturnValue({
           'description-format': [
             'error',
             {
@@ -478,14 +480,14 @@ describe('linter Unit Tests', () => {
       };
       const mockIgnorer: Ignore = {
         ignores: (): boolean => false,
-        add: jest.fn(),
-        createFilter: jest.fn(),
-        filter: jest.fn(),
-        test: jest.fn(),
-        checkIgnore: jest.fn(),
+        add: vi.fn(),
+        createFilter: vi.fn(),
+        filter: vi.fn(),
+        test: vi.fn(),
+        checkIgnore: vi.fn(),
       };
       const mockConfigHelper: Config = {
-        getConfigForFile: jest.fn().mockReturnValue({
+        getConfigForFile: vi.fn().mockReturnValue({
           'no-caret-version-dependencies': 'error',
         }),
       };
@@ -534,14 +536,14 @@ describe('linter Unit Tests', () => {
       };
       const mockIgnorer: Ignore = {
         ignores: (): boolean => false,
-        add: jest.fn(),
-        createFilter: jest.fn(),
-        filter: jest.fn(),
-        test: jest.fn(),
-        checkIgnore: jest.fn(),
+        add: vi.fn(),
+        createFilter: vi.fn(),
+        filter: vi.fn(),
+        test: vi.fn(),
+        checkIgnore: vi.fn(),
       };
       const mockConfigHelper: Config = {
-        getConfigForFile: jest.fn().mockReturnValue({
+        getConfigForFile: vi.fn().mockReturnValue({
           'no-caret-version-dependencies': [
             'error',
             {

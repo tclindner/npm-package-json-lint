@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import {lint, ruleType} from '../../../src/rules/prefer-absolute-version-dependencies';
 import {Severity} from '../../../src/types/severity';
 

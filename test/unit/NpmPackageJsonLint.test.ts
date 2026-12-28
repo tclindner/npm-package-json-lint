@@ -1,3 +1,5 @@
+import {describe, expect, test} from 'vitest';
+import '../helpers/register-rules';
 import {NpmPackageJsonLint} from '../../src/npm-package-json-lint';
 
 describe('NpmPackageJsonLint Unit Tests', () => {

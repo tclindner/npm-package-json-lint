@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import * as property from '../../../src/validators/property';
 
 describe('property Unit Tests', () => {

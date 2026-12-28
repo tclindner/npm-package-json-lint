@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import {lint, ruleType, minItems} from '../../../src/rules/no-restricted-dependencies';
 import {Severity} from '../../../src/types/severity';
 

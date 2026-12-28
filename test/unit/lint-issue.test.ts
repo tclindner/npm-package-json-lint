@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import chalk from 'chalk';
 import {LintIssue} from '../../src/lint-issue';
 import {Severity} from '../../src/types/severity';

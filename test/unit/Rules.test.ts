@@ -1,10 +1,11 @@
+import {describe, expect, test, vi} from 'vitest';
 import chalk from 'chalk';
 import fs from 'node:fs';
 import path from 'node:path';
 import {Rules} from '../../src/native-rules';
 
-jest.mock('fs');
-jest.mock('path');
+vi.mock('fs');
+vi.mock('path');
 
 describe('Rules Unit Tests', () => {
   describe('registerRule method', () => {
@@ -24,7 +25,7 @@ describe('Rules Unit Tests', () => {
     describe('when get is called for an invalid ruleId', () => {
       test('an error should be thrown', () => {
         // @ts-expect-error-error test
-        jest.spyOn(fs, 'readdirSync').mockReturnValue(['version-type.js', 'require-version.js']);
+        vi.spyOn(fs, 'readdirSync').mockReturnValue(['version-type.js', 'require-version.js']);
         path.join
           // @ts-expect-error-error test
           .mockReturnValueOnce('c/git/rules')

@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import {getNameError} from '../../../src/utils/getNameError';
 
 const genericErrorMessage = 'name invalid';

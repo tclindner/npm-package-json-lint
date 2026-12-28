@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import * as propertyOrder from '../../../src/validators/property-order';
 
 describe('property-order Unit Tests', () => {

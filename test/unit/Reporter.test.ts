@@ -1,3 +1,4 @@
+import {describe, expect, test, vi} from 'vitest';
 import chalk from 'chalk';
 import {write} from '../../src/console-reporter';
 
@@ -21,7 +22,7 @@ describe('Reporter Unit Tests', () => {
         };
         const expectedCallCount = 0;
 
-        const consoleMock = jest.spyOn(console, 'log');
+        const consoleMock = vi.spyOn(console, 'log');
 
         write(results, false);
         expect(console.log).toHaveBeenCalledTimes(expectedCallCount);
@@ -53,7 +54,7 @@ describe('Reporter Unit Tests', () => {
         };
         const expectedCallCount = 5;
 
-        const consoleMock = jest.spyOn(console, 'log');
+        const consoleMock = vi.spyOn(console, 'log');
 
         write(results, false);
         expect(console.log).toHaveBeenCalledTimes(expectedCallCount);
@@ -95,7 +96,7 @@ describe('Reporter Unit Tests', () => {
         };
         const expectedCallCount = 6;
 
-        const consoleMock = jest.spyOn(console, 'log');
+        const consoleMock = vi.spyOn(console, 'log');
 
         write(results, false);
         expect(console.log).toHaveBeenCalledTimes(expectedCallCount);
@@ -131,7 +132,7 @@ describe('Reporter Unit Tests', () => {
         };
         const expectedCallCount = 4;
 
-        const consoleMock = jest.spyOn(console, 'log');
+        const consoleMock = vi.spyOn(console, 'log');
 
         write(results, true);
         expect(console.log).toHaveBeenCalledTimes(expectedCallCount);
@@ -184,7 +185,7 @@ describe('Reporter Unit Tests', () => {
         };
         const expectedCallCount = 8;
 
-        const consoleMock = jest.spyOn(console, 'log');
+        const consoleMock = vi.spyOn(console, 'log');
 
         write(results, false);
         expect(console.log).toHaveBeenCalledTimes(expectedCallCount);
@@ -213,7 +214,7 @@ describe('Reporter Unit Tests', () => {
         };
         const expectedCallCount = 2;
 
-        const consoleMock = jest.spyOn(console, 'log');
+        const consoleMock = vi.spyOn(console, 'log');
 
         write(results, false);
         expect(console.log).toHaveBeenCalledTimes(expectedCallCount);
@@ -263,7 +264,7 @@ describe('Reporter Unit Tests', () => {
         };
         const expectedCallCount = 15;
 
-        const consoleMock = jest.spyOn(console, 'log');
+        const consoleMock = vi.spyOn(console, 'log');
 
         write(results, false);
 
@@ -323,7 +324,7 @@ describe('Reporter Unit Tests', () => {
         };
         const expectedCallCount = 11;
 
-        const consoleMock = jest.spyOn(console, 'log');
+        const consoleMock = vi.spyOn(console, 'log');
 
         write(results, true);
         expect(console.log).toHaveBeenCalledTimes(expectedCallCount);
@@ -371,7 +372,7 @@ describe('Reporter Unit Tests', () => {
         };
         const expectedCallCount = 12;
 
-        const consoleMock = jest.spyOn(console, 'log');
+        const consoleMock = vi.spyOn(console, 'log');
 
         write(results, false);
         expect(console.log).toHaveBeenCalledTimes(expectedCallCount);
@@ -421,7 +422,7 @@ describe('Reporter Unit Tests', () => {
         };
         const expectedCallCount = 9;
 
-        const consoleMock = jest.spyOn(console, 'log');
+        const consoleMock = vi.spyOn(console, 'log');
 
         write(results, true);
         expect(console.log).toHaveBeenCalledTimes(expectedCallCount);

@@ -1,3 +1,4 @@
+import {describe, expect, test} from 'vitest';
 import {lint, ruleType} from '../../../src/rules/no-duplicate-properties';
 import {sourceSymbol} from '../../../src/file-parser';
 import {Severity} from '../../../src/types/severity';

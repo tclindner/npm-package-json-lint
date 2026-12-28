@@ -1,6 +1,7 @@
+import {describe, expect, test, vi} from 'vitest';
 import * as api from '../../src/api';
 
-jest.mock('../../src/npm-package-json-lint');
+vi.mock('../../src/npm-package-json-lint');
 
 describe('api Unit Tests', () => {
   test('NpmPackageJsonLint should be exported', () => {
