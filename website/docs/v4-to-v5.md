@@ -15,7 +15,7 @@ v5.0.0 Migration Guide
 
 Bump cosmicconfig from 5.2.1 to 6.0.0 (#239)
 
-*Important*: Read the [cosmicconfig release notes](https://github.com/davidtheclark/cosmiconfig/blob/master/CHANGELOG.md#600)! There are breaking changes to consider.
+*Important*: Read the [cosmicconfig release notes](https://github.com/cosmiconfig/cosmiconfig/blob/master/CHANGELOG.md#600)! There are breaking changes to consider.
 
 ## Additional changes
 
