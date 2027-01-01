@@ -9,7 +9,7 @@
 [![Netlify Status](https://api.netlify.com/api/v1/badges/e76a30d9-13f0-4691-a49b-454570589de2/deploy-status)](https://app.netlify.com/sites/npmpackagejsonlint/deploys)
 
 - [npm-package-json-lint](#npm-package-json-lint)
-  * [What is npm-package-json-lint?](#what-is-npm-package-json-lint-)
+  * [What is npm-package-json-lint?](#what-is-npm-package-json-lint)
   * [Install and Use](#install-and-use)
     + [System Dependencies](#system-dependencies)
       - [Node](#node)
